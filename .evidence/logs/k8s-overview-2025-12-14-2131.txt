@@ -1,0 +1,14 @@
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS      IMAGES                   SELECTOR
+deployment.apps/order-service   1/1     1            1           18m   order-service   order-service:CHANGEME   app=order-service
+deployment.apps/user-service    1/1     1            1           18m   user-service    user-service:CHANGEME    app=user-service
+
+NAME                    TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/kubernetes      ClusterIP   10.96.0.1        <none>        443/TCP    19m   <none>
+service/order-service   ClusterIP   10.104.178.83    <none>        8001/TCP   18m   app=order-service
+service/user-service    ClusterIP   10.104.195.176   <none>        8000/TCP   18m   app=user-service
+
+NAME                                 READY   STATUS             RESTARTS        AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+pod/order-service-7cd89b4d75-kj2tq   1/1     Running            1 (3m45s ago)   18m   10.244.0.5    minikube   <none>           <none>
+pod/order-service-98459988d-v68fp    0/1     ImagePullBackOff   0               56s   10.244.0.10   minikube   <none>           <none>
+pod/user-service-67c8f95897-cqq69    0/1     ErrImagePull       0               59s   10.244.0.8    minikube   <none>           <none>
+pod/user-service-8f655fb85-hkj26     1/1     Running            1 (3m45s ago)   18m   10.244.0.7    minikube   <none>           <none>
